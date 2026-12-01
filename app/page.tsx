@@ -128,7 +128,7 @@ export default function Home() {
                 </div>
                 <h3 className="tcm-h3">AI for Developers</h3>
                 <p>Practical AI for developers who ship real systems. 50+ Claude skills and agents, a deep .NET Pack, weekly lessons and direct access to me.</p>
-                <span className="tcm-price">$19/month</span>
+                <span className="tcm-price">$24/month</span>
                 <span className="tcm-link">Join the community <Arrow /></span>
               </div>
             </a>

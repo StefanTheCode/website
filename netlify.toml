@@ -46,6 +46,20 @@
   status = 301
   force = true
 
+# Black Friday 2026 is over: old campaign links (newsletter, posts, ads) land on the community.
+# 302, not 301, so the /black-friday URL can be reused for the next campaign.
+[[redirects]]
+  from = "/black-friday"
+  to = "/ai-for-developers"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/black-friday/"
+  to = "/ai-for-developers"
+  status = 302
+  force = true
+
 # /ai-for-dotnet-developers is its own page again (Nov 16 2026): a free
 # "AI for .NET Developers" guide that links to the /ai-for-developers community.
 # No redirect rules for it on purpose (a slash/.html rule could loop on Netlify).

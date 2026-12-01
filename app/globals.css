@@ -15354,33 +15354,6 @@ textarea.form-control {
   color: #a5b4fc;
 }
 
-.black-friday-link {
-  background-color: #ff4136; /* Red background for Black Friday */
-  color: var(--tcm-h); /* White text */
-  font-weight: bold;
-  padding: 10px 20px;
-  border-radius: 5px;
-  transition: background-color 0.3s, color 0.3s;
-}
-
-.black-friday-link:hover {
-  background-color: var(--tcm-amber); /* Change background on hover */
-  color: #000; /* Change text color on hover */
-}
-
-.black-friday-link span {
-  position: relative;
-  display: inline-block;
-}
-
-.black-friday-link span:before {
-  content: '🔥'; /* Add an icon before the text */
-  position: absolute;
-  left: -20px;
-  top: 0;
-  font-size: 1.2em;
-}
-
 .collapsible {
   padding: 10px; /* Smaller padding when collapsed */
   border-radius: 10px;

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import styles from "./tools.module.css";
-import BfAiStrip from '@/components/BfAiStrip';
+import AiCommunityPromo from '@/components/AiCommunityPromo';
 
 export const metadata: Metadata = {
   title: "Free AI Tools for C#/.NET Design Patterns — TheCodeMan",
@@ -98,7 +98,7 @@ export default function ToolsHub() {
         </p>
       </div>
 
-      <BfAiStrip />
+      <div className="container"><AiCommunityPromo /></div>
 
       <div
         style={{

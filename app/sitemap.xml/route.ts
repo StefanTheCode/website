@@ -69,7 +69,6 @@ export async function GET() {
     "pragmatic-dotnet-code-rules",
     "dotnet-code-rules-starter-kit",
     "newsletter-archive",
-    "black-friday",
     "dotnet-roadmap-2026",
     "ai-roadmap-2026",
     "ai-roadmap-course",

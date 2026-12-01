@@ -261,10 +261,10 @@
   .stickyCta a { flex-shrink:0; padding:10px 16px; border-radius:9px; background:#f3b73f; color:#241033; font-weight:800; text-decoration:none; }
 }
 
-/* ---------- Black Friday deal card (hero) ---------- */
+/* ---------- Hero price card ---------- */
 .deal { margin:36px auto 6px; max-width:1000px; display:grid; grid-template-columns:1fr 1.05fr; border-radius:24px; overflow:hidden; border:1px solid rgba(243,183,63,.6); background:var(--tk-card-bg); box-shadow:0 40px 110px -45px rgba(243,183,63,.6); text-align:left; }
 .dealPrice { position:relative; padding:34px 36px; display:flex; flex-direction:column; justify-content:center; background:radial-gradient(110% 120% at 0% 0%,rgba(243,183,63,.25),transparent 60%),linear-gradient(160deg,#21102f,#160b20); color:#f3eef6; }
-.bfPill { align-self:flex-start; display:inline-block; background:#F3B73F; color:#241033; font-weight:800; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; padding:6px 12px; border-radius:999px; }
+.pricePill { align-self:flex-start; display:inline-block; background:#F3B73F; color:#241033; font-weight:800; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; padding:6px 12px; border-radius:999px; }
 .page .dealLabel { margin:20px 0 4px; font-size:.75rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#d0acec; line-height:1.4; }
 .page .dealNums { display:flex; align-items:baseline; flex-wrap:wrap; gap:6px 14px; margin:0; line-height:1; }
 .dealNums s { font-family:'Space Grotesk',sans-serif; font-size:2.1rem; font-weight:700; color:#9d8fac; text-decoration-thickness:3px; text-decoration-color:#e27486; }
@@ -380,7 +380,6 @@
 /* pricing tweaks */
 .featHl { color:var(--pg-text-white); font-weight:800; }
 .featSmall { display:block; font-size:.76rem; opacity:.75; }
-.planWas { font-family:'Space Grotesk',sans-serif; font-size:1.6rem; font-weight:700; opacity:.55; margin-right:6px; text-decoration-color:#e27486; }
 
 @media(max-width:1000px) {
   .deal,.newCourse { grid-template-columns:1fr; }

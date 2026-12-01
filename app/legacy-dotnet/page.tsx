@@ -1,6 +1,5 @@
 import { Metadata } from 'next'
 import FreeMotion from '../../components/free/FreeMotion'
-import BfAiStrip from '@/components/BfAiStrip';
 import { AI_COMMUNITY_JOIN_URL } from '@/components/aiCommunity';
 
 // Landing page for the .NET Pack (Legacy Pack + Migration Pack beta), which is
@@ -145,8 +144,6 @@ const LegacyDotnet = () => {
             </div>
           </div>
         </div>
-
-        <div className="container"><BfAiStrip /></div>
 
         <hr className="crk-divider" />
 

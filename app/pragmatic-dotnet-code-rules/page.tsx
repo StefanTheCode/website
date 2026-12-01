@@ -64,17 +64,11 @@ export const metadata: Metadata = {
   }
 }
 
-// Black Friday: code BF26 is prefilled in the checkout link (40% off $149.99 = $89.99 until Dec 1).
-const PROMO_CODE = 'BF26';
-const PROMO_ENDS = 'Dec 1';
-const CHECKOUT_URL = `https://stefandjokic.lemonsqueezy.com/checkout/buy/105be4cc-816d-4ccb-b588-858cf96e958e?checkout%5Bdiscount_code%5D=${PROMO_CODE}`;
+const CHECKOUT_URL = 'https://stefandjokic.lemonsqueezy.com/checkout/buy/105be4cc-816d-4ccb-b588-858cf96e958e';
 
-// Pricing. FULL_PRICE_NUM is the Lemon Squeezy price, PRICE_NUM the price with PROMO_CODE.
-const PRICE_NUM = '89.99';
-const FULL_PRICE_NUM = 149.99;
+// Pricing. PRICE_NUM must match the Lemon Squeezy checkout price.
+const PRICE_NUM = '149.99';
 const PRICE = `$${PRICE_NUM}`;
-const FULL_PRICE = `$${FULL_PRICE_NUM}`;
-const SAVE = `$${Math.round(FULL_PRICE_NUM - Number(PRICE_NUM))}`;
 
 // Curriculum. When a module is released, flip `live` to true -
 // the "x/12 modules live" progress, badges and lesson counts update everywhere.
@@ -425,10 +419,10 @@ const jsonLd = {
         },
         {
           '@type': 'Question',
-          name: 'Will the course price increase?',
+          name: 'Do I pay again for new modules?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: `Yes. Until ${PROMO_ENDS} the course is ${PRICE} instead of ${FULL_PRICE} with code ${PROMO_CODE}, applied at checkout. After that it is ${FULL_PRICE}. If you buy now, you get every future module and update at no extra cost.`,
+            text: `No. It is a one-time payment of ${PRICE}, and every future module and update is included at no extra cost.`,
           },
         },
         {
@@ -501,7 +495,7 @@ const CodeRules = () => {
 
       {/* 1. ANNOUNCEMENT / PROGRESS BAR */}
       <div className="cr-topbar">
-        <span>🔥 <b>Black Friday:</b> everything 40% off with code <b>{PROMO_CODE}</b> · {PRICE} instead of {FULL_PRICE} until {PROMO_ENDS} · {MODULES_DONE}/{MODULES_TOTAL} modules live</span>
+        <span>🔥 <b>{MODULES_DONE}/{MODULES_TOTAL} modules live.</b> Get instant access for {PRICE} - new modules unlock the day they&apos;re released.</span>
         <span className="cr-topbar-prog">
           <span className="cr-progress" role="progressbar" aria-label="Modules live" aria-valuemin={0} aria-valuemax={MODULES_TOTAL} aria-valuenow={MODULES_DONE}>
             <span className="cr-progress-fill" style={{ width: `${PROGRESS_PCT}%` }}></span>
@@ -531,7 +525,7 @@ const CodeRules = () => {
             <a href="#cr-faq">FAQ</a>
           </div>
           <div className="cr-nav-right">
-            <span className="cr-nav-price"><span className="cr-s">{FULL_PRICE}</span><b>{PRICE}</b></span>
+            <span className="cr-nav-price"><b>{PRICE}</b></span>
             <a href={CHECKOUT_URL} className="cr-btn cr-btn-primary lemonsqueezy-button">Get Instant Access</a>
           </div>
         </div>
@@ -555,10 +549,10 @@ const CodeRules = () => {
               <span className="cr-progress" role="progressbar" aria-label="Modules live" aria-valuemin={0} aria-valuemax={MODULES_TOTAL} aria-valuenow={MODULES_DONE}>
                 <span className="cr-progress-fill" style={{ width: `${PROGRESS_PCT}%` }}></span>
               </span>
-              <p className="cr-status-note">Black Friday: {PRICE} (was {FULL_PRICE}) with code {PROMO_CODE}, applied at checkout, until {PROMO_ENDS}. New modules unlock for you the day they&apos;re released.</p>
+              <p className="cr-status-note">{PRICE}, one-time payment. New modules unlock for you the day they&apos;re released.</p>
             </div>
             <div className="cr-cta">
-              <a href={CHECKOUT_URL} className="cr-btn cr-btn-primary lemonsqueezy-button">Get Instant Access - {PRICE} <span className="cr-old">{FULL_PRICE}</span> →</a>
+              <a href={CHECKOUT_URL} className="cr-btn cr-btn-primary lemonsqueezy-button">Get Instant Access - {PRICE} →</a>
               <a href="#cr-curriculum" className="cr-btn cr-btn-ghost">See the curriculum</a>
             </div>
             <p className="cr-reassure">Instant access <span className="cr-dot"></span> 14-day money-back guarantee <span className="cr-dot"></span> lifetime access + every new module</p>
@@ -953,16 +947,15 @@ const CodeRules = () => {
       <section id="cr-pricing">
         <div className="cr-wrap">
           <div className="cr-sec-head cr-center cr-reveal">
-            <span className="cr-eyebrow cr-center">Black Friday · code {PROMO_CODE} · until {PROMO_ENDS}</span>
-            <h2 className="cr-sec-title">Get it now, before the price goes to {FULL_PRICE}.</h2>
+            <span className="cr-eyebrow cr-center">One-time payment · lifetime access</span>
+            <h2 className="cr-sec-title">One price. Every module, now and later.</h2>
           </div>
           <div className="cr-pricing cr-reveal">
             <div className="cr-price-card">
-              <div className="cr-ribbon">40% OFF</div>
               <h3>Pragmatic .NET Code Rules</h3>
               <p className="cr-psub">Instant access to {MODULES_DONE}/{MODULES_TOTAL} modules + every new module as it&apos;s released</p>
-              <div className="cr-amt"><span className="cr-now">{PRICE}</span><span className="cr-was">{FULL_PRICE}</span></div>
-              <p className="cr-save">Save {SAVE} with code {PROMO_CODE} (applied at checkout) · {FULL_PRICE} after {PROMO_ENDS}</p>
+              <div className="cr-amt"><span className="cr-now">{PRICE}</span></div>
+              <p className="cr-save">One-time payment · every future module included</p>
               <ul>
                 <li><span className="cr-ic">✔</span> Instant access: {MODULES_DONE}/{MODULES_TOTAL} modules, {LESSONS_LIVE_LABEL} lessons today</li>
                 <li><span className="cr-ic">✔</span> Remaining modules added free as they&apos;re released</li>
@@ -980,7 +973,6 @@ const CodeRules = () => {
             <div className="cr-why">
               <h3>Why buy now?</h3>
               <div className="cr-why-item"><span className="cr-ic">🔓</span><div><div className="cr-t">Instant access</div><div className="cr-d">Start today with {MODULES_DONE} modules and {LESSONS_LIVE_LABEL} lessons. No waiting for a launch date.</div></div></div>
-              <div className="cr-why-item"><span className="cr-ic">⏰</span><div><div className="cr-t">Lowest price it will ever be</div><div className="cr-d">{PRICE} instead of {FULL_PRICE} with code {PROMO_CODE}. The price goes back to {FULL_PRICE} after {PROMO_ENDS}.</div></div></div>
               <div className="cr-why-item"><span className="cr-ic">🤖</span><div><div className="cr-t">AI Bonus lessons</div><div className="cr-d">Claude Code and Copilot working inside your rules, not around them.</div></div></div>
               <div className="cr-why-item"><span className="cr-ic">🔄</span><div><div className="cr-t">Zero risk</div><div className="cr-d">14-day money-back guarantee. Not for you? Get a full refund.</div></div></div>
             </div>
@@ -1074,7 +1066,7 @@ const CodeRules = () => {
             <details><summary>Do I get lifetime access?<span className="cr-tog">+</span></summary><div className="cr-acc-body"><p>Yes. Lifetime access to all lessons and every future update. No subscription, no renewal.</p></div></details>
             <details><summary>Does this help with AI-generated code (Claude Code, Copilot, Cursor)?<span className="cr-tog">+</span></summary><div className="cr-acc-body"><p>Yes - that&apos;s where it matters most. CLAUDE.md tells an agent what you want, but only the build, analyzers, architecture tests and CI gates make sure it happened. From Module 07 on, every module ends with an AI Bonus lesson, and Module 12 ends with a capstone where an agent builds a feature and the gates catch every shortcut.</p></div></details>
             <details><summary>Is the course finished?<span className="cr-tog">+</span></summary><div className="cr-acc-body"><p>{MODULES_DONE} of {MODULES_TOTAL} modules are live ({LESSONS_LIVE_LABEL} lessons), and you get instant access to all of them. The remaining modules are released as they&apos;re finished, and they unlock for you automatically.</p></div></details>
-            <details><summary>Will the price increase later?<span className="cr-tog">+</span></summary><div className="cr-acc-body"><p>Yes. Until {PROMO_ENDS} the course is {PRICE} instead of {FULL_PRICE} with code {PROMO_CODE}, applied at checkout. After that it is {FULL_PRICE}. Buy now and you keep every future module and update at no extra cost.</p></div></details>
+            <details><summary>Do I pay again for new modules?<span className="cr-tog">+</span></summary><div className="cr-acc-body"><p>No. It is a one-time payment of {PRICE}, and every future module and update is included at no extra cost.</p></div></details>
             <details><summary>Is there a refund policy?<span className="cr-tog">+</span></summary><div className="cr-acc-body"><p>Yes. There&apos;s a 14-day money-back guarantee. If you feel it&apos;s not for you, reach out within 14 days of purchase and you get a full refund.</p></div></details>
             <details><summary>What if I already have an .editorconfig?<span className="cr-tog">+</span></summary><div className="cr-acc-body"><p>Even better. The course shows you how to audit, improve, and enforce your existing setup - turning a basic config into a complete automated system.</p></div></details>
           </div>
@@ -1086,8 +1078,8 @@ const CodeRules = () => {
         <div className="cr-wrap cr-reveal">
           <span className="cr-eyebrow cr-center">Stop arguing. Start enforcing.</span>
           <h2>Your codebase, clean - no matter who (or what) writes the code.</h2>
-          <a href={CHECKOUT_URL} className="cr-btn cr-btn-primary lemonsqueezy-button">Get Instant Access - {PRICE} <span className="cr-old">{FULL_PRICE}</span> →</a>
-          <p className="cr-reassure" style={{ justifyContent: 'center', marginTop: 18 }}>{MODULES_DONE}/{MODULES_TOTAL} modules live · 40% off with code {PROMO_CODE} until {PROMO_ENDS} · 14-day money-back · Lifetime access</p>
+          <a href={CHECKOUT_URL} className="cr-btn cr-btn-primary lemonsqueezy-button">Get Instant Access - {PRICE} →</a>
+          <p className="cr-reassure" style={{ justifyContent: 'center', marginTop: 18 }}>{MODULES_DONE}/{MODULES_TOTAL} modules live · 14-day money-back · Lifetime access</p>
         </div>
       </section>
 
@@ -1096,10 +1088,10 @@ const CodeRules = () => {
         <div className="cr-wrap cr-sb-row">
           <div className="cr-sb-info">
             <span className="cr-sb-nm">Pragmatic .NET Code Rules</span>
-            <span className="cr-sb-cd">{MODULES_DONE}/{MODULES_TOTAL} modules live · code {PROMO_CODE} until {PROMO_ENDS}</span>
+            <span className="cr-sb-cd">{MODULES_DONE}/{MODULES_TOTAL} modules live · one-time payment</span>
           </div>
           <div className="cr-sb-right">
-            <span className="cr-sb-pr">{PRICE}<span className="cr-s">{FULL_PRICE}</span></span>
+            <span className="cr-sb-pr">{PRICE}</span>
             <a href={CHECKOUT_URL} className="cr-btn cr-btn-primary lemonsqueezy-button">Get Access</a>
           </div>
         </div>

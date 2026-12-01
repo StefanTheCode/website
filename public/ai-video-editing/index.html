@@ -17,31 +17,17 @@
   ===== SETUP (3 values) =====
   1. CHECKOUT_URL  - your Lemon Squeezy checkout link for the product (keep ?embed=1 for the overlay)
   2. META_PIXEL_ID - from Meta Events Manager (also paste the same ID in Lemon Squeezy > Settings > Design > Meta pixel)
-  3. PRICE         - shown in the buttons
-
-  ===== BLACK FRIDAY =====
-  PRICE / VALUE is the launch price until SALE_ENDS. After that moment the page hides every
-  Black Friday element (class "bf"), shows REGULAR_PRICE wherever the price is shown and sends
-  REGULAR_VALUE to the pixel - on its own, no redeploy needed.
-  IMPORTANT: change the product price in Lemon Squeezy to $69 at the same time (Nov 30, 23:59 CET).
+  3. PRICE         - shown in the buttons (keep VALUE and the Lemon Squeezy price in sync)
 -->
 <script>
   window.PRODUCT = {
     CHECKOUT_URL: "https://stefandjokic.lemonsqueezy.com/checkout/buy/53ee0236-c9b3-4669-81b2-6aaeff60a972?embed=1",
     META_PIXEL_ID: "1656221896163479",
-    PRICE: "$27",
+    PRICE: "$69",
     CURRENCY: "USD",
-    VALUE: 27,
-    REGULAR_PRICE: "$69",                    // price after the Black Friday launch window
-    REGULAR_VALUE: 69,
-    SALE_ENDS: "2026-11-30T23:59:00+01:00",  // Nov 30, 23:59 CET
+    VALUE: 69,
     CONSENT_REQUIRED: true   // keep true if you advertise to the EU/UK; false = pixel loads right away
   };
-  // decide the price before anything renders, so nobody sees the wrong one flash
-  (function (R) {
-    R.SALE_OVER = !(Date.parse(R.SALE_ENDS) > Date.now());
-    if (R.SALE_OVER) { R.PRICE = R.REGULAR_PRICE; R.VALUE = R.REGULAR_VALUE; document.documentElement.classList.add('bf-over'); }
-  })(window.PRODUCT);
 </script>
 <script>document.documentElement.classList.add('js');</script>
 <script src="https://assets.lemonsqueezy.com/lemon.js" defer></script>
@@ -73,22 +59,6 @@
   @keyframes blink { 50% { opacity: .25; } }
   .top .btn { padding: 9px 16px; font-size: 15px; min-height: 40px; box-shadow: none; border-radius: 9px; }
 
-  /* black friday (everything with .bf disappears after SALE_ENDS) */
-  .bf-over .bf { display: none !important; }
-  .bfbar { background: var(--yel); color: var(--ink); font: 500 14px/1.35 Inter, sans-serif; padding: 7px 0; text-align: center; }
-  .bfbar .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 12px; }
-  .bfbar .tag { font: 800 12px Poppins, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
-  .bfbar b { font-weight: 700; }
-  .bfbar .short { display: none; }
-  .cdw { display: none; }
-  .js .cdw { display: inline-flex; align-items: center; gap: 6px; }
-  .bfbar .cdw { background: var(--ink); color: #fff; border-radius: 7px; padding: 3px 9px; font-size: 13px; }
-  .cd { font: 700 13px Poppins, sans-serif; color: var(--yel); font-variant-numeric: tabular-nums; letter-spacing: .02em; white-space: nowrap; }
-  .bfline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 16px 0 0; font-size: 15px; color: #e9e5f2; }
-  .bfline .tag { font: 800 11px Poppins, sans-serif; letter-spacing: .12em; text-transform: uppercase; background: var(--yel); color: var(--ink); border-radius: 6px; padding: 4px 8px; }
-  .bfline b { color: var(--yel); font-weight: 600; }
-  .final .bfline { justify-content: center; margin: 0 0 22px; }
-  .final .bfline .cdw { color: #bdb7cb; font-size: 14px; }
 
   /* hero */
   .hero { background: var(--ink); color: #fff; padding: 56px 0 72px; overflow: hidden; }
@@ -205,7 +175,6 @@
   .usbox li { padding: 7px 0 7px 28px; position: relative; color: #cfcadb; font-size: 15px; border-top: 1px solid #2f2b3d; }
   .usbox li::before { content: "\2713"; position: absolute; left: 0; top: 8px; width: 19px; height: 19px; border-radius: 50%; background: var(--mint); color: var(--ink); font: 700 11px/19px Poppins, sans-serif; text-align: center; }
   .usbox .btn { margin-top: 20px; width: 100%; font-size: 17px; padding: 15px 18px; }
-  .usbox .bfline { font-size: 14px; margin-top: 14px; }
   .fine2 { font-size: 13px; color: var(--muted); margin: 14px 0 0; max-width: 820px; }
   .h3c { font-size: 24px; margin: 44px 0 0; }
 
@@ -296,7 +265,6 @@
   .pubin video { width: 100%; max-width: 640px; border-radius: 10px; display: block; background: #000; }
   .pubin .note { color: #9b95ab; font-size: 13px; margin: 10px 0 0; }
   .midcta { margin-top: 30px; text-align: center; }
-  .midcta .bfline { justify-content: center; }
   .midcta.light .btn { box-shadow: 0 6px 0 #c9a21a; }
   .partmore { display: none; }
   /* consent: bottom bar */
@@ -437,27 +405,11 @@
     .h3c { font-size: 21px; margin-top: 36px; }
   }
   @media (max-width: 640px) {
-    .bfbar { font-size: 13px; padding: 6px 0; }
-    .bfbar .wrap { gap: 3px 8px; }
-    .bfbar .long { display: none; }
-    .bfbar .short { display: inline; }
-    .bfbar .cdw { padding: 2px 7px; font-size: 12px; }
-    .bfbar .wrap { flex-wrap: nowrap; white-space: nowrap; gap: 6px; }
-    .bfbar .tag { font-size: 11px; letter-spacing: .08em; }
-    .bfbar .cdl { display: none; }
     .consent { font-size: 12px; padding: 8px 10px; gap: 8px; }
   }
 </style>
 </head>
 <body>
-<div class="bfbar bf" id="bfbar">
-  <div class="wrap">
-    <span class="tag">Black Friday</span>
-    <span class="long">Launch price <b class="price-txt">$27</b> - goes up to <span class="reg-txt">$69</span> on Nov 30, 23:59 CET</span>
-    <span class="short"><b class="price-txt">$27</b> until Nov 30, then <span class="reg-txt">$69</span></span>
-    <span class="cdw"><span class="cdl">Ends in </span><span class="cd" aria-hidden="true"></span></span>
-  </div>
-</div>
 <div class="consent" id="consent">
   <span>We use cookies to measure our ads. <a href="/ai-video-editing/privacy.html">Privacy</a></span>
   <div class="b"><button class="ok" id="c-ok">Accept</button><button id="c-no">Decline</button></div>
@@ -465,7 +417,7 @@
 
 <div class="top"><div class="wrap">
   <a class="logo" href="#"><i></i>AI VIDEO EDITING PLAYBOOK <span class="by" style="font:500 12px Inter,sans-serif;letter-spacing:0;color:#9b95ab;margin-left:4px">by Stefan &#272;oki&#263;</span></a>
-  <a class="btn buy" data-cta="nav" href="#">Get it - <span class="price-txt">$27</span></a>
+  <a class="btn buy" data-cta="nav" href="#">Get it - <span class="price-txt">$69</span></a>
 </div></div>
 
 <!-- HERO -->
@@ -476,8 +428,7 @@
     <div class="hloop m-only"><video class="loopv" muted loop playsinline preload="none" poster="/ai-video-editing/demo/hero-loop-poster.jpg" data-src="/ai-video-editing/demo/hero-loop.mp4" aria-label="Raw recording, then the same moment edited by the skill"></video></div>
     <p class="lead">Turn raw talking-head recordings into finished videos with captions, effects and Shorts<span class="m-hide"> - without learning an editor or paying one every week</span>.</p>
     <ul class="pills"><li>Cuts ums, pauses &amp; retakes</li><li><span class="fx-n">22</span> editing effects</li><li>3-5 Shorts per video</li><li>Captions</li><li>Thumbnails</li><li>Titles &amp; chapters</li></ul>
-    <a class="btn buy" data-cta="hero" href="#">Get the playbook - <span class="price-txt">$27</span></a>
-    <p class="bf bfline"><span><b>Black Friday launch price.</b> Goes up to <span class="reg-txt">$69</span> on Nov&nbsp;30.</span></p>
+    <a class="btn buy" data-cta="hero" href="#">Get the playbook - <span class="price-txt">$69</span></a>
     <div class="micro"><b>Instant download.</b> One-time payment. 14-day money-back guarantee.<br>Runs in the Claude desktop app (Mac or Windows) with Claude Pro - $20/mo, the AI app by Anthropic. Already have it? You're set.</div>
   </div>
   <div class="demo" id="demo">
@@ -604,7 +555,7 @@
     </div>
   </details>
   <p class="fine">Shown in 720p to keep this page fast. The skill renders at your original quality.</p>
-  <div class="midcta"><a class="btn buy" data-cta="example" href="#">Get the same setup - <span class="price-txt">$27</span></a><p class="bf bfline"><span><b>Black Friday launch price.</b> Goes up to <span class="reg-txt">$69</span> on Nov&nbsp;30.</span></p></div>
+  <div class="midcta"><a class="btn buy" data-cta="example" href="#">Get the same setup - <span class="price-txt">$69</span></a></div>
 </div></section>
 
 <!-- EFFECTS:START -->
@@ -639,7 +590,7 @@
     <figure><div class="im"><img src="/ai-video-editing/demo/fx/fx-22-spotlight.webp" alt="Spotlight effect: The room dims so you and one big line stand out." width="960" height="540" loading="lazy" decoding="async"></div><figcaption><b>Spotlight</b><span>The room dims so you and one big line stand out.</span></figcaption></figure>
   </div>
   <button class="fxmore" type="button" id="fxmore">See all 22 effects</button>
-  <div class="midcta light"><a class="btn buy" data-cta="effects" href="#">Get all 22 effects - <span class="price-txt">$27</span></a></div>
+  <div class="midcta light"><a class="btn buy" data-cta="effects" href="#">Get all 22 effects - <span class="price-txt">$69</span></a></div>
 </div></section>
 <!-- EFFECTS:END -->
 
@@ -688,7 +639,7 @@
     </div>
   </div>
   <div class="getfoot"><span>Instant download</span><span>One-time payment</span><span>Claude desktop app (paid plan), Mac &amp; Windows</span></div>
-  <a class="btn buy" data-cta="offer" href="#">Get the playbook - <span class="price-txt">$27</span></a>
+  <a class="btn buy" data-cta="offer" href="#">Get the playbook - <span class="price-txt">$69</span></a>
 </div></section>
 
 <!-- COMPARE / VALUE -->
@@ -728,15 +679,14 @@
     </div>
     <div class="usbox">
       <div class="lbl">This playbook + Claude</div>
-      <div class="big"><span class="price-txt">$27</span><em>once</em></div>
+      <div class="big"><span class="price-txt">$69</span><em>once</em></div>
       <p class="plus">+ the Claude plan you may already pay for <small>(Pro or higher, from $20/mo)</small></p>
       <ul>
         <li>Clean cut, captions, effects, Shorts, thumbnails and the publish kit</li>
         <li>From one sentence, no new app to learn</li>
         <li>Use it on every video you record</li>
       </ul>
-      <a class="btn buy" data-cta="offer" href="#">Get the playbook - <span class="price-txt">$27</span></a>
-      <p class="bf bfline"><span><b>Black Friday launch price.</b> Goes up to <span class="reg-txt">$69</span> on Nov&nbsp;30.</span></p>
+      <a class="btn buy" data-cta="offer" href="#">Get the playbook - <span class="price-txt">$69</span></a>
     </div>
   </div>
   <p class="fine2">List prices in USD on Nov 13, 2026, and they can change. Those apps also do things this skill doesn't, like a full timeline editor or a big template library, and their plans come with limits. Editor rates vary with experience and video length.</p>
@@ -783,7 +733,7 @@
 <section style="padding-top:0"><div class="wrap">
   <h2>Questions</h2>
   <details><summary>I don't use Claude yet. What does it cost?</summary><p>Claude Pro is $20 a month (cheaper yearly) and you can cancel anytime. It includes the Claude desktop app and Cowork, which the skill runs in. If you already pay for Claude Pro or higher, there is nothing else to buy.</p></details>
-  <details><summary>Is this a subscription?</summary><p>No. You pay $27 once and keep the playbook, the skill and the bonus pack. The only subscription is your own Claude plan.</p></details>
+  <details><summary>Is this a subscription?</summary><p>No. You pay <span class="price-txt">$69</span> once and keep the playbook, the skill and the bonus pack. The only subscription is your own Claude plan.</p></details>
   <details><summary>Do I need to know how to code?</summary><p>No. You talk to Claude in normal sentences. The code is inside the skill and Claude runs it for you.</p></details>
   <details><summary>Which Claude plan do I need?</summary><p>A paid plan that includes Cowork in the Claude desktop app (Pro or higher). Claude Code works too. The free plan is not enough.</p></details>
   <details><summary>How long does an edit take?</summary><p>It depends on your computer and the length of the video. As a rough guide, a 20-minute 1080p recording takes 15-30 minutes from start to finished file, and you don't have to watch.</p></details>
@@ -799,8 +749,7 @@
 <section class="final"><div class="wrap">
   <h2>Your next video, edited by Claude</h2>
   <p style="color:#cfc9dc">Playbook + Claude skill + bonus pack. Instant download.</p>
-  <div class="price price-txt">$27</div>
-  <p class="bf bfline"><span><b>Black Friday launch price.</b> Goes up to <span class="reg-txt">$69</span> on Nov&nbsp;30.</span><span class="cdw">Ends in <span class="cd"></span></span></p>
+  <div class="price price-txt">$69</div>
   <a class="btn buy" data-cta="final" href="#">Get the playbook</a>
   <div><div class="guar"><div class="seal">14</div><div><b>14-day money-back guarantee</b><br><span style="color:#bdb7cb;font-size:15px">If it doesn't save you time, email us within 14 days and get every cent back. <a href="/ai-video-editing/terms.html" style="color:#bdb7cb">Terms</a></span></div></div></div>
 </div></section>
@@ -810,7 +759,7 @@
   <p>&copy; 2026 Stefan &#272;oki&#263; &middot; TheCodeMan.NET. The AI Video Editing Playbook is an independent product and is not affiliated with, endorsed or sponsored by Anthropic or Meta. Claude is a trademark of Anthropic. Results depend on your recordings, computer and Claude plan.</p>
 </div></footer>
 
-<div class="sticky" id="sticky"><a class="btn buy" data-cta="sticky" href="#">Get the playbook - <span class="price-txt">$27</span></a></div>
+<div class="sticky" id="sticky"><a class="btn buy" data-cta="sticky" href="#">Get the playbook - <span class="price-txt">$69</span></a></div>
 
 
 
@@ -820,26 +769,9 @@
   // price + checkout links (UTM tags are passed to Lemon Squeezy so you can see which ad sold)
   function showPrices() {
     document.querySelectorAll('.price-txt').forEach(function (e) { e.textContent = R.PRICE; });
-    document.querySelectorAll('.reg-txt').forEach(function (e) { e.textContent = R.REGULAR_PRICE; });
   }
   showPrices();
 
-  // Black Friday countdown (days / hours / minutes). When SALE_ENDS passes - even with the page
-  // open - all .bf elements hide, the regular price shows everywhere and the pixel gets REGULAR_VALUE.
-  function endSale() {
-    R.SALE_OVER = true; R.PRICE = R.REGULAR_PRICE; R.VALUE = R.REGULAR_VALUE;
-    document.documentElement.classList.add('bf-over'); showPrices();
-  }
-  function two(n) { return (n < 10 ? '0' : '') + n; }
-  function cdTick() {
-    var ms = Date.parse(R.SALE_ENDS) - Date.now();
-    if (!(ms > 0)) { endSale(); return false; }
-    var m = Math.floor(ms / 60000), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60);
-    var txt = (d ? d + 'd ' : '') + two(h) + 'h ' + two(m % 60) + 'm';
-    document.querySelectorAll('.cd').forEach(function (e) { if (e.textContent !== txt) e.textContent = txt; });
-    return true;
-  }
-  if (!R.SALE_OVER && cdTick()) { var cdTimer = setInterval(function () { if (!cdTick()) clearInterval(cdTimer); }, 10000); }
   var q = new URLSearchParams(location.search), extra = [];
   ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
     if (q.get(k)) extra.push('checkout[custom][' + k + ']=' + encodeURIComponent(q.get(k)));

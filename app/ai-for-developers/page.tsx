@@ -18,15 +18,12 @@ const RESOURCES_KIT_VALUE: number | null = null;
 type Testimonial = { name: string; role: string; quote: string; result: string; image?: string };
 const testimonials: Testimonial[] = [];
 
-/* Black Friday. After Dec 1: set BF_ACTIVE = false (and set Skool's yearly price back to YEARLY_REGULAR). */
-const BF_ACTIVE = true;
-const BF_ENDS = 'Dec 1';
+/* The current price holds until PRICE_UNTIL, then it goes up (Jan 1). Change it here and on Skool together. */
+const PRICE_UNTIL = 'Dec 31';
 
 /* Pricing (keep in sync with Skool) */
-const MONTHLY = 19;
-const YEARLY_REGULAR = 149;
-const YEARLY_BF = 119;
-const YEARLY = BF_ACTIVE ? YEARLY_BF : YEARLY_REGULAR;
+const MONTHLY = 24;
+const YEARLY = 189;
 const yearlyPerMonth = (YEARLY / 12).toFixed(2);
 const yearlySavings = MONTHLY * 12 - YEARLY;
 const yearlySavingsPct = Math.round((yearlySavings / (MONTHLY * 12)) * 100);
@@ -141,7 +138,7 @@ const yearlyFeatures: React.ReactNode[] = [
 
 const ladder = [
   { price: '$12', label: 'Founding price', sub: 'first 100 members', state: 'closed' },
-  { price: `$${MONTHLY}`, label: 'Current price', sub: 'join now and keep it', state: 'current' },
+  { price: `$${MONTHLY}`, label: 'Current price', sub: `join by ${PRICE_UNTIL} and keep it`, state: 'current' },
   { price: '$29', label: 'Next price', sub: 'after the next 100 members', state: 'next' },
   { price: '$39', label: 'Final price', sub: '100 members after that', state: 'next' },
 ];
@@ -154,7 +151,7 @@ const faqs = [
   ['The skills are on GitHub. Why pay?', 'They are open because I want you to see how they work. The membership is what turns them into results: a lesson for every skill with prompts for your stack, video and written courses, monthly build challenges and direct answers from me. And when you need a tool that does not exist yet, you ask in Tool Requests and I build it.'],
   ['How fast will I see a result?', 'The same day. Install takes about two minutes. Run one agent on your own code and you will have a ranked report to act on the same evening.'],
   ["I don't have time for another community.", 'You do not need to be active every day. Take a lesson, apply it, come back when you are stuck. AI Weekly lands every Monday, so you stay current in five minutes.'],
-  ['Is it worth $19 a month?', 'If one agent run catches one security gap or one slow query before production, it has already paid for itself.'],
+  [`Is it worth $${MONTHLY} a month?`, 'If one agent run catches one security gap or one slow query before production, it has already paid for itself.'],
   ['Do I need any paid tools?', 'For the skills and agents you need Claude Code, which runs on a Claude subscription or API access. Any AI provider or coding assistant you use is billed separately from the membership.'],
   ['Can I cancel anytime?', 'Yes, from your Skool settings, with no calls and no questions. The first 7 days are free, and you are only charged if you stay.'],
   ['Was this called "AI for .NET Developers"?', 'Yes. Same community, same .NET depth, now open to developers in every stack. The Skool link stays the same, and existing members keep their price.'],
@@ -218,21 +215,21 @@ function Marquee({ items, reverse = false }: { items: string[]; reverse?: boolea
   );
 }
 
-/* Black Friday price tag at the top of the page */
-function DealCard() {
+/* Price card at the top of the page: the current price holds until PRICE_UNTIL */
+function PriceCard() {
   return (
     <div className={styles.deal}>
       <div className={styles.dealPrice}>
-        <span className={styles.bfPill}>Black Friday · until {BF_ENDS}</span>
+        <span className={styles.pricePill}>Price goes up Jan 1</span>
         <p className={styles.dealLabel}>Yearly membership</p>
-        <p className={styles.dealNums}><s>${YEARLY_REGULAR}</s><strong>${YEARLY_BF}</strong><span>/year</span></p>
-        <p className={styles.dealVs}>vs ${MONTHLY * 12}/year paying monthly · your price stays locked while you&apos;re a member</p>
+        <p className={styles.dealNums}><strong>${YEARLY}</strong><span>/year</span></p>
+        <p className={styles.dealVs}>vs ${MONTHLY * 12}/year paying monthly · this price holds until {PRICE_UNTIL}, and yours stays locked while you&apos;re a member</p>
       </div>
       <div className={styles.dealInside}>
         <p className={styles.dealLabel}>Includes 2 new video courses</p>
         <a href="#new-ai-course" className={styles.dealCourse}><span>NEW</span><strong>AI for Developers</strong><em>${COURSE_PRICE} value</em></a>
         <a href="#new-code-rules" className={styles.dealCourse}><span>NEW</span><strong>Pragmatic .NET Code Rules</strong><em>${COURSE_PRICE} value</em></a>
-        <JoinLink cta="ai-community-bf-hero">Get yearly for ${YEARLY_BF}</JoinLink>
+        <JoinLink cta="ai-community-hero-yearly">Get yearly for ${YEARLY}</JoinLink>
         <p className={styles.dealFine}>Code Rules unlocks after your first 30 days. Prefer monthly? ${MONTHLY}/month with a 7-day free trial.</p>
       </div>
     </div>
@@ -301,8 +298,8 @@ export default function AiForDevelopersPage() {
           <p className={styles.pill}><span className={styles.dot} aria-hidden="true" />Live community · Claude Code, agents &amp; AI features</p>
           <h1>You code with AI every day. <span>So why is it great on Monday and nonsense on Tuesday?</span></h1>
           <p className={styles.lead}><strong>AI for Developers</strong> shows you how to stop prompting and start building a setup: skills, agents and workflows that know your codebase and give you senior-level results every time. Then how to build AI into your own apps.</p>
-          {BF_ACTIVE ? <DealCard /> : <div className={styles.actions}><JoinLink /><a href="#inside" className={styles.secondary}>See what&apos;s inside ↓</a></div>}
-          <p className={styles.note}>{BF_ACTIVE ? <>Cancel anytime · <a href="#courses" className={styles.textLink}>See everything inside</a></> : <>${MONTHLY}/month after the trial · cancel anytime</>} · Already a member? <a href={MEMBER_LOGIN_URL} className={styles.textLink}>Log in</a></p>
+          <PriceCard />
+          <p className={styles.note}>Cancel anytime · <a href="#courses" className={styles.textLink}>See everything inside</a> · Already a member? <a href={MEMBER_LOGIN_URL} className={styles.textLink}>Log in</a></p>
         </section>
 
         <div className={`${styles.stage} ${VSL_EMBED_URL ? styles.stageWithVideo : ''}`}>
@@ -521,14 +518,14 @@ export default function AiForDevelopersPage() {
               <p className={styles.planFoot}>cancel anytime, no questions</p>
             </article>
             <article className={`${styles.plan} ${styles.planBest}`}>
-              <span className={styles.bestBadge}>{BF_ACTIVE ? `Black Friday · until ${BF_ENDS}` : 'Best value'}</span>
+              <span className={styles.bestBadge}>Best value</span>
               <h3>Yearly</h3>
               <p className={styles.planSub}>pay for {yearlyPaidMonths} months, get 12</p>
-              <p className={styles.planPrice}>{BF_ACTIVE && <s className={styles.planWas}>${YEARLY_REGULAR}</s>}<strong>${YEARLY}</strong><span>/year</span></p>
+              <p className={styles.planPrice}><strong>${YEARLY}</strong><span>/year</span></p>
               <p className={styles.planBill}>${yearlyPerMonth} a month · <b>Save ${yearlySavings} · {yearlySavingsPct}%</b></p>
               <ul className={styles.checkList}>{yearlyFeatures.map((f, i) => <li key={i}>{f}</li>)}</ul>
-              <JoinLink cta="ai-community-yearly">{BF_ACTIVE ? `Get yearly for $${YEARLY}` : `Go yearly and save $${yearlySavings}`}</JoinLink>
-              <p className={styles.planFoot}>{BF_ACTIVE ? `$${YEARLY_REGULAR}/year from Dec 2` : 'best value for the year ahead'}</p>
+              <JoinLink cta="ai-community-yearly">Go yearly and save ${yearlySavings}</JoinLink>
+              <p className={styles.planFoot}>this price holds until {PRICE_UNTIL}, then it goes up</p>
             </article>
           </div>
           <div className={styles.ladder}>
@@ -567,12 +564,12 @@ export default function AiForDevelopersPage() {
         <section className={`${styles.section} ${styles.final}`}>
           <h2>Stop collecting AI tabs. <span className={styles.hl}>Start shipping with AI.</span></h2>
           <p>Everything I&apos;ve tested on real code, in one place. Install in two minutes and run your first agent tonight.</p>
-          {BF_ACTIVE ? <JoinLink cta="ai-community-final">Get yearly for ${YEARLY}</JoinLink> : <JoinLink cta="ai-community-final" />}
-          <p className={styles.note}>{BF_ACTIVE ? <>Black Friday: ${YEARLY}/year until {BF_ENDS}, then ${YEARLY_REGULAR} · or ${MONTHLY}/month with a 7-day free trial</> : <>${MONTHLY}/month after the trial · cancel anytime</>}</p>
+          <JoinLink cta="ai-community-final" />
+          <p className={styles.note}>${MONTHLY}/month or ${YEARLY}/year until {PRICE_UNTIL}, then the price goes up · 7-day free trial · cancel anytime</p>
         </section>
       </div>
 
-      <div className={styles.stickyCta}><span>{BF_ACTIVE ? `Black Friday · $${YEARLY}/year` : `7-day free trial · $${MONTHLY}/mo`}</span><a href={AI_COMMUNITY_JOIN_URL} data-cta="ai-community-sticky">{BF_ACTIVE ? 'Get yearly' : 'Start free trial'}</a></div>
+      <div className={styles.stickyCta}><span>${MONTHLY}/mo until {PRICE_UNTIL} · 7-day free trial</span><a href={AI_COMMUNITY_JOIN_URL} data-cta="ai-community-sticky">Start free trial</a></div>
     </div>
   );
 }
