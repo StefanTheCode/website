@@ -73,6 +73,7 @@ export async function GET() {
     "ai-roadmap-2026",
     "ai-roadmap-course",
     "claude-code-from-zero",
+    "dotnet-10-upgrade-kit",
     "legacy-dotnet",
   ];
 
