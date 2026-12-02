@@ -8,7 +8,7 @@ import { AI_COMMUNITY_JOIN_URL } from '@/components/aiCommunity';
 // EmailOctopus form "dotnet-10-upgrade-kit" (tag: dotnet-10-upgrade-kit).
 // The automation ".NET 10 Upgrade Kit" sends the PDF + the OrderHub sample right away
 // (public/downloads/dotnet-10-upgrade-kit.pdf, public/downloads/orderhub-net10-upgrade.zip),
-// then 4 more emails over 9 days. Setup: claude/dotnet-10-upgrade-kit-lead-magnet.md in the Project.
+// then 2 more emails (day 2 and day 5). Setup: claude/dotnet-10-upgrade-kit-lead-magnet.md in the Project.
 const KIT_FORM_ID = 'b0b233ce-ee27-11f1-85d3-032c889f29e6'
 
 const PAGE_URL = 'https://thecodeman.net/dotnet-10-upgrade-kit'
@@ -130,7 +130,7 @@ const DotnetTenUpgradeKit = () => {
                       <h5 className="text-white mb-3">Get the <span className="text-yellow">free kit</span></h5>
                       <div dangerouslySetInnerHTML={{ __html: FORM }} />
                       <p className="text-white mt-3 mb-0" style={{ opacity: 0.6, fontSize: '0.85rem' }}>
-                        Free. The PDF and the OrderHub sample land in your inbox right away, then 4 short emails over the next 9 days with the traps that hurt most, plus my weekly newsletter on practical AI for developers. Unsubscribe anytime.
+                        Free. The PDF and the OrderHub sample land in your inbox right away, then 2 short emails over the next 5 days with the trap that hurts most and the rules I give AI agents, plus my weekly newsletter on practical AI for developers. Unsubscribe anytime.
                         Already on the newsletter? Enter the same email - you&apos;ll still get the kit.
                       </p>
                     </div>
