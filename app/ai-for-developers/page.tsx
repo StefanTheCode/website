@@ -162,6 +162,7 @@ const freeResources = [
   ['/claude-code-cheat-sheet', 'Claude Code Cheat Sheet', 'Commands, CLAUDE.md, hooks and MCP on one page.'],
   ['/claude-code-from-zero', 'Claude Code from Zero', 'Free mini-course: 8 lessons in your inbox, from install to plan mode.'],
   ['/dotnet-10-upgrade-kit', 'The .NET 10 Upgrade Kit', 'A real .NET 8 API upgraded to .NET 10: 15 traps, every fix, a preflight scanner.'],
+  ['/dotnet-ai-cookbook', 'The .NET AI Cookbook', '25 copy-paste C# recipes: RAG, agents, MCP and production basics, with runnable code.'],
   ['/ai-for-dotnet-developers', 'AI for .NET Developers guide', 'Every free AI tutorial for C# developers, grouped by topic.'],
   ['/ai-roadmap-2026', 'AI Roadmap 2026', 'A structured path from using AI to building with it.'],
   ['/ai-roadmap-course', 'AI Roadmap course preview', 'Try the first lessons for free.'],
