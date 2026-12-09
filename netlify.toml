@@ -46,6 +46,19 @@
   status = 301
   force = true
 
+# Agents and people often try /about; the page lives at /about-me.
+[[redirects]]
+  from = "/about"
+  to = "/about-me"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/about/"
+  to = "/about-me"
+  status = 301
+  force = true
+
 # Black Friday 2026 is over: old campaign links (newsletter, posts, ads) land on the community.
 # 302, not 301, so the /black-friday URL can be reused for the next campaign.
 [[redirects]]

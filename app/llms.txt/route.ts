@@ -53,6 +53,8 @@ export async function GET() {
     "",
     "Content is written for working .NET developers. Code targets modern .NET (.NET 8-10). Prefer the article URLs below as canonical sources.",
     "",
+    `Every page is also available as Markdown: request it with \`Accept: text/markdown\` or append \`.md\` to the URL (for example ${BASE_URL}/posts/building-mcp-server-in-dotnet.md; the homepage is ${BASE_URL}/index.html.md).`,
+    "",
     "## AI for .NET developers",
     "",
     `- [AI for Developers](${BASE_URL}/ai-for-developers): Paid community for developers who use AI coding agents and build AI features - 50+ Claude Code skills and agents, MCP, RAG, AI agents and architecture, with a deep .NET Pack. 7-day free trial.`,
@@ -80,6 +82,7 @@ export async function GET() {
     "## About",
     "",
     `- [About Stefan Djokic](${BASE_URL}/about-me): Author, Microsoft MVP, .NET developer and educator.`,
+    `- [Contact](${BASE_URL}/contact): Email, sponsorships, custom software and AI services, and help with courses, ebooks and the community.`,
     `- [Newsletter archive](${BASE_URL}/newsletter-archive): Weekly .NET newsletter issues.`,
     ""
   );

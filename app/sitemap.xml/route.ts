@@ -48,6 +48,7 @@ export async function GET() {
     "",
     "blog",
     "about-me",
+    "contact",
     "sponsorship",
     "media-kit",
     "pass-your-interview",

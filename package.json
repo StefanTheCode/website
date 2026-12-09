@@ -5,12 +5,15 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build --webpack",
+    "postbuild": "node scripts/build-markdown.mjs",
     "start": "next start",
     "lint": "next lint",
     "seo-check": "node scripts/seo-check.mjs",
     "optimize:images": "node scripts/optimize-images.mjs",
     "check:image-seo": "node scripts/check-image-seo.mjs",
-    "build:embeddings": "node --env-file-if-exists=.env scripts/build-embeddings.mjs"
+    "build:embeddings": "node --env-file-if-exists=.env scripts/build-embeddings.mjs",
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "verify:agent": "node scripts/verify-agent-readiness.mjs"
   },
   "dependencies": {
     "@types/react": "18.2.20",
@@ -28,6 +31,8 @@
   "devDependencies": {
     "@types/bootstrap": "^5.2.6",
     "@types/node": "^22.19.17",
-    "sharp": "^0.33.5"
+    "sharp": "^0.33.5",
+    "turndown": "^7.2.5",
+    "turndown-plugin-gfm": "^1.0.2"
   }
 }

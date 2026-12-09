@@ -238,7 +238,7 @@ const Ebook = () => {
   return (
     <div className="dp-page">
       <style dangerouslySetInnerHTML={{ __html: HIDE_GLOBAL_CHROME }} />
-      <Script
+      <script
         id="design-patterns-simplified-structured-data"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

@@ -1,0 +1,71 @@
+{
+  "person": {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": "https://thecodeman.net/#/schema/person/stefan-djokic",
+    "name": "Stefan Djokic",
+    "alternateName": "Stefan Đokić",
+    "url": "https://thecodeman.net",
+    "image": "https://thecodeman.net/images/stefan-djokic.webp",
+    "jobTitle": "Microsoft MVP and .NET Engineer",
+    "worksFor": {
+      "@id": "https://thecodeman.net/#/schema/org"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/djokic-stefan",
+      "https://x.com/TheCodeMan__",
+      "https://www.youtube.com/@thecodeman_",
+      "https://github.com/StefanTheCode"
+    ]
+  },
+  "organization": {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://thecodeman.net/#/schema/org",
+    "name": "TheCodeMan.net",
+    "legalName": "Stefan Đokić PR The Code Man",
+    "url": "https://thecodeman.net",
+    "logo": "https://thecodeman.net/og-image.webp",
+    "description": "Practical .NET, C# and AI for developers: a weekly newsletter, blog, ebooks, courses and the AI for Developers community by Microsoft MVP Stefan Djokic.",
+    "email": "stefan@thecodeman.net",
+    "founder": {
+      "@id": "https://thecodeman.net/#/schema/person/stefan-djokic"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Niš",
+      "addressCountry": "RS"
+    },
+    "contactPoint": [
+      {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "email": "stefan@thecodeman.net",
+        "url": "https://thecodeman.net/contact",
+        "availableLanguage": ["English", "Serbian"]
+      }
+    ],
+    "sameAs": [
+      "https://www.linkedin.com/in/djokic-stefan",
+      "https://x.com/TheCodeMan__",
+      "https://www.youtube.com/@thecodeman_",
+      "https://github.com/StefanTheCode"
+    ]
+  },
+  "website": {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://thecodeman.net/#website",
+    "name": "TheCodeMan.NET",
+    "url": "https://thecodeman.net",
+    "description": "Practical .NET tutorials, C# tips, architecture patterns, and software engineering best practices by Microsoft MVP Stefan Djokic.",
+    "publisher": {
+      "@id": "https://thecodeman.net/#/schema/org"
+    },
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://thecodeman.net/blog?category={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+}

@@ -1,5 +1,4 @@
 import { Metadata } from 'next'
-import Script from 'next/script'
 import FreeMotion from '../../components/free/FreeMotion'
 
 const PAGE_URL = 'https://thecodeman.net/dotnet-roadmap-2026'
@@ -114,7 +113,7 @@ const DotNetRoadmap2026 = () => {
   return (
     <>
       <FreeMotion />
-      <Script id="roadmap-structured-data" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <section className="ftco-about img ftco-section ftco-no-pb sponsorship-header">
 
         {/* ── Hero ── */}

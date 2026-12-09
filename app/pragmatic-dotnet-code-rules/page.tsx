@@ -483,7 +483,7 @@ const CodeRules = () => {
   return (
     <div className="cr-page">
       <style dangerouslySetInnerHTML={{ __html: HIDE_GLOBAL_CHROME }} />
-      <Script
+      <script
         id="code-rules-structured-data"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

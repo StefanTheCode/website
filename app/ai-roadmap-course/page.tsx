@@ -1,6 +1,5 @@
 import AiCommunityPromo from '@/components/AiCommunityPromo';
 import { Metadata } from 'next'
-import Script from 'next/script'
 import { codeToHtml } from 'shiki'
 import FreeMotion from '../../components/free/FreeMotion'
 import CodeFrame from '../../components/CodeFrame'
@@ -607,7 +606,7 @@ const kicker = { display: 'inline-block', background: 'rgba(var(--tcm-amber-rgb)
 export default function AiRoadmapCoursePage() {
   return (
     <>
-      <Script
+      <script
         id="ai-roadmap-course-jsonld"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

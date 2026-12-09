@@ -1,6 +1,5 @@
 import AiCommunityPromo from '@/components/AiCommunityPromo';
 import { Metadata } from 'next'
-import Script from 'next/script'
 import Image from 'next/image'
 import FreeMotion from '../../components/free/FreeMotion'
 
@@ -114,7 +113,7 @@ const AiRoadmap2026 = () => {
   return (
     <>
       <FreeMotion />
-      <Script id="ai-roadmap-structured-data" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <section className="ftco-about img ftco-section ftco-no-pb sponsorship-header">
 
         {/* ── Hero ── */}

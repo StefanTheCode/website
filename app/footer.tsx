@@ -40,6 +40,7 @@ const COLUMNS = [
     title: "More",
     links: [
       { href: "/about-me", label: "About Stefan" },
+      { href: "/contact", label: "Contact" },
       { href: "/sponsorship", label: "Sponsor the newsletter" },
       { href: "/media-kit", label: "Media kit" },
       { href: "/tools", label: "Free AI tools" },

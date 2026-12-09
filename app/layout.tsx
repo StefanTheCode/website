@@ -5,7 +5,8 @@ import './tcm-premium.css'
 import Head from './head'
 import Header from './header'
 import ogImage from './og-image.webp'
-import Script from "next/script";
+import siteSchema from "@/components/data/siteSchema.json";
+import { jsonLd } from "@/components/jsonLd";
 import { THIRD_PARTY_STUBS, THIRD_PARTY_LOADER } from "@/components/thirdParty";
 
 export const metadata: Metadata = {
@@ -83,76 +84,11 @@ export default function RootLayout({
 
         </script> */}
 
-        <Script
-          id="ld-json-person"
-          type="application/ld+json"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Person",
-              "@id": "https://thecodeman.net/#/schema/person/stefan-djokic",
-              name: "Stefan Djokic",
-              url: "https://thecodeman.net",
-              jobTitle: "Microsoft MVP and .NET Engineer",
-              worksFor: {
-                "@type": "Organization",
-                name: "TheCodeMan.net",
-                url: "https://thecodeman.net"
-              },
-              sameAs: [
-                "https://www.linkedin.com/in/djokic-stefan",
-                "https://x.com/TheCodeMan__",
-                "https://www.youtube.com/@thecodeman_"
-              ]
-            }),
-          }}
-        />
-
-        <Script
-          id="ld-json-organization"
-          type="application/ld+json"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              "@id": "https://thecodeman.net/#/schema/org",
-              name: "TheCodeMan.net",
-              url: "https://thecodeman.net",
-              logo: "https://thecodeman.net/og-image.webp",
-              sameAs: [
-                "https://www.linkedin.com/in/djokic-stefan",
-                "https://x.com/TheCodeMan__",
-                "https://www.youtube.com/@thecodeman_"
-              ]
-            }),
-          }}
-        />
-
-        <Script
-          id="ld-json-website"
-          type="application/ld+json"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "WebSite",
-              "@id": "https://thecodeman.net/#website",
-              name: "TheCodeMan.NET",
-              url: "https://thecodeman.net",
-              description: "Practical .NET tutorials, C# tips, architecture patterns, and software engineering best practices by Microsoft MVP Stefan Djokic.",
-              publisher: {
-                "@id": "https://thecodeman.net/#/schema/org"
-              },
-              potentialAction: {
-                "@type": "SearchAction",
-                target: "https://thecodeman.net/blog?category={search_term_string}",
-                "query-input": "required name=search_term_string"
-              }
-            }),
-          }}
-        />
+        {/* Plain <script> tags (not next/script) so crawlers and AI agents see the JSON-LD
+            without running JavaScript. Data: components/data/siteSchema.json */}
+        {[siteSchema.person, siteSchema.organization, siteSchema.website].map((data) => (
+          <script key={data['@id']} type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(data) }} />
+        ))}
       </head>
       <body>
         <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NBBCS5FT"
