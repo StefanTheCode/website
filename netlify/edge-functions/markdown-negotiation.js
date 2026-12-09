@@ -42,7 +42,8 @@ export const config = {
     "/*.wasm",
     "/*.webmanifest",
   ],
-  method: ["GET", "HEAD"],
+  // No `method` filter: Netlify only accepts GET/POST/PUT/PATCH/DELETE/OPTIONS there (not HEAD),
+  // and the handler already passes every method except GET and HEAD straight through.
   // If the function ever throws, Netlify serves the request as if it didn't exist.
   onError: "bypass",
 };
