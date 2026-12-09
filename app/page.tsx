@@ -6,7 +6,7 @@ import { Metadata } from 'next'
 import NewsletterForm from '@/components/NewsletterForm'
 import FreeMotion from '@/components/free/FreeMotion'
 import PostCard, { postMeta } from '@/components/PostCard'
-import { AI_COMMUNITY_PATH } from '@/components/aiCommunity'
+import { AI_COMMUNITY_IMAGE, AI_COMMUNITY_PATH } from '@/components/aiCommunity'
 
 export const metadata: Metadata = {
   title: { absolute: 'TheCodeMan | .NET, C# & AI for Developers' },
@@ -125,7 +125,7 @@ export default function Home() {
 
           <div className="tcm-bento">
             <a href={AI_COMMUNITY_PATH} className="tcm-card tcm-card--featured tcm-bento__community" data-cta="ai-community-home" data-reveal>
-              <Image src="/images/ai-for-dotnet-developers.webp" alt="AI for Developers community" width={1084} height={576} sizes="(max-width: 1100px) 100vw, 700px" />
+              <Image src={AI_COMMUNITY_IMAGE} alt="AI for Developers community" width={1084} height={576} sizes="(max-width: 1100px) 100vw, 700px" />
               <div className="tcm-card__body">
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                   <span className="tcm-chip tcm-chip--accent">Community</span>

@@ -1,13 +1,14 @@
 export const AI_COMMUNITY_PATH = '/ai-for-developers';
 export const AI_COMMUNITY_URL = `https://thecodeman.net${AI_COMMUNITY_PATH}`;
 export const AI_COMMUNITY_JOIN_URL = 'https://www.skool.com/ai-for-developers/about';
-export const AI_COMMUNITY_IMAGE = '/images/ai-for-dotnet-developers.webp';
+export const AI_COMMUNITY_IMAGE = '/images/ai-for-developers.webp';
 
 // Free guide for C# developers. Separate from the community landing page above:
 // the guide targets ".NET / C#" searches, the community page sells the membership.
 export const DOTNET_AI_GUIDE_PATH = '/ai-for-dotnet-developers';
 export const DOTNET_AI_GUIDE_URL = `https://thecodeman.net${DOTNET_AI_GUIDE_PATH}`;
 export const DOTNET_AI_GUIDE_NAME = 'AI for .NET Developers';
+export const DOTNET_AI_GUIDE_IMAGE = '/images/ai-for-dotnet-developers.webp';
 
 type GuideArticle = { slug: string; title: string };
 type AiLearningPath = {

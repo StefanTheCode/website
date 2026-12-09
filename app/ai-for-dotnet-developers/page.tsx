@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
-  dotnetAiGuide, AI_COMMUNITY_IMAGE, AI_COMMUNITY_PATH,
+  dotnetAiGuide, DOTNET_AI_GUIDE_IMAGE, AI_COMMUNITY_PATH,
   DOTNET_AI_GUIDE_NAME, DOTNET_AI_GUIDE_URL,
 } from '@/components/aiCommunity';
 import styles from './page.module.css';
@@ -14,8 +14,8 @@ const description = 'Free guide to AI in C# and .NET: Microsoft.Extensions.AI, A
 export const metadata: Metadata = {
   title: { absolute: title }, description,
   alternates: { canonical: DOTNET_AI_GUIDE_URL },
-  openGraph: { title, description, url: DOTNET_AI_GUIDE_URL, type: 'website', images: [{ url: AI_COMMUNITY_IMAGE, width: 1084, height: 576, alt: 'AI for .NET Developers - a free guide by Stefan Djokic' }] },
-  twitter: { card: 'summary_large_image', title, description, images: [AI_COMMUNITY_IMAGE] },
+  openGraph: { title, description, url: DOTNET_AI_GUIDE_URL, type: 'website', images: [{ url: DOTNET_AI_GUIDE_IMAGE, width: 1084, height: 576, alt: 'AI for .NET Developers - a free guide by Stefan Djokic' }] },
+  twitter: { card: 'summary_large_image', title, description, images: [DOTNET_AI_GUIDE_IMAGE] },
 };
 
 // The .NET AI stack, one layer per card. Keep package names and versions accurate.
@@ -43,7 +43,7 @@ const allArticles = dotnetAiGuide.flatMap(p => p.articles);
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'CollectionPage', '@id': `${DOTNET_AI_GUIDE_URL}#page`, url: DOTNET_AI_GUIDE_URL, name: title, description, inLanguage: 'en', image: `https://thecodeman.net${AI_COMMUNITY_IMAGE}`, author: { '@type': 'Person', name: 'Stefan Djokic', url: 'https://thecodeman.net/about-me' }, mainEntity: { '@id': `${DOTNET_AI_GUIDE_URL}#guides` } },
+    { '@type': 'CollectionPage', '@id': `${DOTNET_AI_GUIDE_URL}#page`, url: DOTNET_AI_GUIDE_URL, name: title, description, inLanguage: 'en', image: `https://thecodeman.net${DOTNET_AI_GUIDE_IMAGE}`, author: { '@type': 'Person', name: 'Stefan Djokic', url: 'https://thecodeman.net/about-me' }, mainEntity: { '@id': `${DOTNET_AI_GUIDE_URL}#guides` } },
     { '@type': 'ItemList', '@id': `${DOTNET_AI_GUIDE_URL}#guides`, name: 'AI tutorials for .NET developers', itemListElement: allArticles.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: a.title, url: `https://thecodeman.net/posts/${a.slug}` })) },
     { '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://thecodeman.net' }, { '@type': 'ListItem', position: 2, name: DOTNET_AI_GUIDE_NAME, item: DOTNET_AI_GUIDE_URL }] },

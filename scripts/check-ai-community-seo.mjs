@@ -16,8 +16,8 @@ const hasCanonical = (html, url) => assert.ok(html.includes(`<link rel="canonica
 hasCanonical(hub, base + route);
 assert.equal((hub.match(/<h1\b/g) || []).length, 1, 'Hub must have one H1');
 assert.ok(!/<meta name="robots" content="[^"]*noindex/.test(hub), 'Hub must be indexable');
-assert.ok(hub.includes('property="og:image" content="https://thecodeman.net/images/ai-for-dotnet-developers.webp"'), 'Community social image missing');
-assert.ok(fs.existsSync('public/images/ai-for-dotnet-developers.webp'));
+assert.ok(hub.includes('property="og:image" content="https://thecodeman.net/images/ai-for-developers.webp"'), 'Community social image missing');
+assert.ok(fs.existsSync('public/images/ai-for-developers.webp'));
 assert.ok(htmlOnly(hub).includes('https://www.skool.com/ai-for-dotnet-developers/about'), 'Join destination missing');
 assert.ok(visibleText(hub).includes('$19') && visibleText(hub).includes('7-day free trial'), 'Current offer missing');
 const graph = jsonLd(hub).flatMap(x => x['@graph'] || [x]);
